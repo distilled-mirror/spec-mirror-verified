@@ -1,0 +1,5540 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "",
+    "title": "Verified",
+    "description": "This is the documentation of the Verified API"
+  },
+  "host": "app.verified.eu",
+  "basePath": "/api",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "securityDefinitions": {
+    "Authorization": {
+      "name": "Authorization",
+      "type": "apiKey",
+      "in": "header"
+    }
+  },
+  "paths": {
+    "/auth": {
+      "post": {
+        "operationId": "POST_auth",
+        "summary": "POST /auth",
+        "tags": [
+          "Auth",
+          "cleaned"
+        ],
+        "description": "The login endpoint expects an email and password and returns an access token. \n\nAfter 3 failed login attempts a captcha will need to be entered.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "email": {
+                  "type": "string"
+                },
+                "password": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "email": "kare.winther@rykogreis.no",
+                "password": "not12345"
+              }
+            }
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "token": "eyJhbGciOiJSUzI1naIsjnR5cCI6IkpXVCJ9.eyJzdWIiOnsiZ2l2ZW5OYW1lIjoiTWFyaXVzIiwiZmFtaWx5TmFtZSI6Ik1vY2FudSIsImVtYWlsIjoibWFyaXVzQGNvZGUxMS5jb20iLCJtZXRhZGF0YSI6eyJsYW5ndWFnZSI6ImVuX0VOIn0sIm1pc3NpbmdQYXNzd29yZCI6ZmFsc2UsImlzRW5hYmxlZCI6dHJ1ZSwibmFtZXNwYWNlIjoiL2NvbXBhbmllcy81ODIxZmQzNzc5MjNlOTEzMDBmZTBjMGEiLCJlbmFibGVkIjp0cnVlLCJ1aWQiOiIvdXNlcnMvNTgyMWZkNmE3NjZjNDYxNDAwZDY4MjIyIiwiaWQiOiI1ODIxZmQ2YTc2NmM0NjE0MDBkNjgyMjIifSwianRpIjoiNDNkMmQzNmQtNzc1MS00NGFmLTllMTYtN2JiMjE0MTU4MDVhIiwiaWF0IjoxNDg3MDY4OTk0LCJleHAiOjE0ODc2NzM3OTR9.knr-IZar5_GO0rzBbQ6rgdymhi6mUfkXrOJYkz2_nrbEEsMR5zHioGsh2hJp4PGt2YmUJXyOKjleyFxZxGsQt0xzQAEh2eHXlvM9MIrzq10MF-Sgd-8XfRRExBVQMtWriY_RpWwk-iz0NcPMhDQSgNmv34ZhM791rb0WhHy1xZEtm4hAQMmMMrWvFhfEgjgzRb1NLrFT6Hnh3wYs-ohdH2Hpe6_vZ4j75l8Pl3jN3MHH3bHfptf7C0evLgYcDiDWGBrirLydOhczi7tYatpyA9G-OMvVXyMhyTXYmh6twjES2ggYcR-ZmKzal7p_iiYB4DdIHgztObWoO-WWFX3SyA"
+              }
+            }
+          }
+        },
+        "x-internal": false
+      }
+    },
+    "/auth/userinfo": {
+      "get": {
+        "operationId": "GET_auth-userinfo",
+        "summary": "GET /auth/userinfo",
+        "tags": [
+          "Auth",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "null"
+            }
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "givenName": {
+                  "type": "string"
+                },
+                "familyName": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "metadata": {
+                  "type": "object",
+                  "properties": {
+                    "language": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "missingPassword": {
+                  "type": "boolean"
+                },
+                "isEnabled": {
+                  "type": "boolean"
+                },
+                "namespace": {
+                  "type": "string"
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {}
+                  }
+                },
+                "validated": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "givenName": "Kare",
+                "familyName": "Winther",
+                "email": "kare.winther@rykogreis.no",
+                "metadata": {
+                  "language": "en_EN"
+                },
+                "missingPassword": false,
+                "isEnabled": true,
+                "namespace": "/companies/1121fd377923e91300fe0c0a",
+                "enabled": true,
+                "uid": "/users/1121fd6a766c461400d68222",
+                "id": "1121fd6a766c461403d68222",
+                "roles": [],
+                "validated": true
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/envelopes/{envelope-id}/documents/{document-id}/files": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "document-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "post": {
+        "operationId": "POST_envelopes-envelope-id-documents-document-id-files",
+        "summary": "POST /envelopes/{envelope-id}/documents/{document-id}/files",
+        "tags": [
+          "Files"
+        ],
+        "consumes": [
+          "application/pdf"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "fileType": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fileType",
+                "name"
+              ],
+              "example": {
+                "fileType": "document",
+                "name": "TestDocument.pdf"
+              }
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "pattern": "application/pdf"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "id": "59159252b19915001559504a",
+                "url": "https:/some-storage-provider/envelopes/ByYEeb7eW/documents/r1AXWfQgZ/files/59159252b19915001559504a?temp_url_sig=75d164ce0cb07d6a96cea7b3bec5af35b4270783&temp_url_expires=1494585938360"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "GET_envelopes-envelope-id-documents-document-id-files",
+        "summary": "GET /envelopes/{envelope-id}/documents/{document-id}/files",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/documents/{document-id}/files/{file-type}": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "document-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "file-type",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "post": {
+        "operationId": "POST_envelopes-envelope-id-documents-document-id-files-file-type",
+        "summary": "POST /envelopes/{envelope-id}/documents/{document-id}/files/{file-type}",
+        "tags": [
+          "Files"
+        ],
+        "consumes": [
+          "application/pdf"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "fileType": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file",
+                "name"
+              ],
+              "example": {
+                "file": "binary",
+                "name": "TestDocument.pdf"
+              }
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "pattern": "application/pdf"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "id": "59159252b19915001559504a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/documents/{document-id}/templates/{template-id}/user-data": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "document-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "template-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "post": {
+        "operationId": "POST_envelopes-envelope-id-documents-document-id-templates-template-id-user-data",
+        "summary": "POST /envelopes/{envelope-id}/documents/{document-id}/templates/{template-id}/user-data",
+        "tags": [
+          "Templates",
+          "cleaned"
+        ],
+        "description": "The Request Body is just an example of how submitted userdata might look like. The actual structure of the submitted userdata must align with the data that is to be displayed in the PDF generated by Verified.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "variableContractsArray": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "contractProduct": {
+                        "type": "null"
+                      },
+                      "contractDescription": {
+                        "type": "null"
+                      },
+                      "contractVisits": {
+                        "type": "null"
+                      },
+                      "contractPriceExclVAT": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                },
+                "variableProductsArray": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "productNo": {
+                        "type": "string"
+                      },
+                      "productDescription": {
+                        "type": "string"
+                      },
+                      "productVisits": {
+                        "type": "string"
+                      },
+                      "productPriceExclVAT": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "oldContract": {
+                  "type": "boolean"
+                },
+                "selectedBranch": {
+                  "type": "string"
+                },
+                "branch": {
+                  "type": "string"
+                },
+                "invoiceFrequency": {
+                  "type": "string"
+                },
+                "contractYears": {
+                  "type": "string"
+                },
+                "chain": {
+                  "type": "string"
+                },
+                "ghost": {
+                  "type": "string"
+                },
+                "seller": {
+                  "type": "string"
+                },
+                "customerName": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "variableContractsArray": [
+                  {
+                    "contractProduct": null,
+                    "contractDescription": null,
+                    "contractVisits": null,
+                    "contractPriceExclVAT": null
+                  }
+                ],
+                "variableProductsArray": [
+                  {
+                    "productNo": "",
+                    "productDescription": "",
+                    "productVisits": "",
+                    "productPriceExclVAT": ""
+                  }
+                ],
+                "oldContract": false,
+                "selectedBranch": "contract",
+                "branch": "85 sadsad",
+                "invoiceFrequency": "1 termin",
+                "contractYears": "3 år",
+                "chain": "sadsad",
+                "ghost": "asdasd",
+                "seller": "sadasd",
+                "customerName": "sadsad"
+              }
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          },
+          "409": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "code": 409,
+                "message": "Already filled data with these credentials"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/documents/{document-id}/templates/{template-id}": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "document-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "template-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_envelopes-envelope-id-documents-document-id-templates-template-id",
+        "summary": "GET /envelopes/{envelope-id}/documents/{document-id}/templates/{template-id}",
+        "tags": [
+          "Templates",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "null"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "namespace": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "integer"
+                },
+                "descriptor": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "html": {
+                      "type": "string"
+                    },
+                    "pdfHtml": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "created": {
+                  "type": "string"
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "published": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "aborted": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "id": "58a3d00d0ee10e0015e6f3cc",
+                "uid": "/envelopes/58a3d00c0ee10e0015e6f3ca/documents/58a3d00d0ee10e0015e6f3cb/templates/58a3d00d0ee10e0015e6f3cc",
+                "namespace": "/envelopes/58a3d00c0ee10e0015e6f3ca/documents/58a3d00d0ee10e0015e6f3cb",
+                "version": 2,
+                "descriptor": {
+                  "type": "iframe",
+                  "html": "/lib/iframes/acme",
+                  "pdfHtml": "/acme/acme-pdf-print.marko"
+                },
+                "created": "2017-02-14T09:38:21.058Z",
+                "modified": "2017-02-14T09:38:21.058Z",
+                "published": false,
+                "completed": false,
+                "aborted": false
+              }
+            }
+          }
+        },
+        "x-internal": false
+      }
+    },
+    "/envelopes/{envelope-id}/documents/{document-id}/templates": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "document-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_envelopes-envelope-id-documents-document-id-templates",
+        "summary": "GET /envelopes/{envelope-id}/documents/{document-id}/templates",
+        "tags": [
+          "Templates",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "uid": {
+                    "type": "string"
+                  },
+                  "namespace": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "integer"
+                  },
+                  "descriptor": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "html": {
+                        "type": "string"
+                      },
+                      "pdfHtml": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "created": {
+                    "type": "string"
+                  },
+                  "modified": {
+                    "type": "string"
+                  },
+                  "published": {
+                    "type": "boolean"
+                  },
+                  "completed": {
+                    "type": "boolean"
+                  },
+                  "aborted": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "examples": {
+              "application/json": [
+                {
+                  "id": "51a2d00d0ee10e0015e6f3cc",
+                  "uid": "/envelopes/51a2d00c0ee10e0015e6f3ca/documents/51a2d00d0ee10e0015e6f3cb/templates/51a2d00d0ee10e0015e6f3cc",
+                  "namespace": "/envelopes/51a2d00c0ee10e0015e6f3ca/documents/51a2d00d0ee10e0015e6f3cb",
+                  "version": 2,
+                  "descriptor": {
+                    "type": "iframe",
+                    "html": "/lib/iframes/acme",
+                    "pdfHtml": "/acme/acme-pdf-print.marko"
+                  },
+                  "created": "2017-02-14T09:38:21.058Z",
+                  "modified": "2017-02-14T09:38:21.058Z",
+                  "published": false,
+                  "completed": false,
+                  "aborted": false
+                }
+              ]
+            }
+          }
+        },
+        "x-internal": false
+      }
+    },
+    "/envelopes/{envelope-id}/documents": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "post": {
+        "operationId": "POST_envelopes-envelope-id-documents",
+        "summary": "POST /envelopes/{envelope-id}/documents",
+        "tags": [
+          "Documents",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "descriptor": {
+                  "type": "object",
+                  "properties": {
+                    "hash": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "example": {
+                "descriptor": {
+                  "hash": 1
+                },
+                "name": "TestDocument.pdf",
+                "source": "file"
+              }
+            }
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "GET_envelopes-envelope-id-documents",
+        "summary": "GET /envelopes/{envelope-id}/documents",
+        "tags": [
+          "Documents",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "uid": {
+                    "type": "string"
+                  },
+                  "namespace": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "integer"
+                  },
+                  "descriptor": {
+                    "type": "object",
+                    "properties": {
+                      "attachments": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "numMax": {
+                              "type": "integer"
+                            },
+                            "numMin": {
+                              "type": "integer"
+                            },
+                            "hash": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      },
+                      "flow": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "hash": {
+                        "type": "integer"
+                      },
+                      "numMax": {
+                        "type": "integer"
+                      },
+                      "numMin": {
+                        "type": "integer"
+                      },
+                      "roles": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {}
+                        }
+                      },
+                      "template": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "html": {
+                            "type": "string"
+                          },
+                          "pdfHtml": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "instances": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {}
+                        }
+                      },
+                      "mandatory": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "template": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "uid": {
+                        "type": "string"
+                      },
+                      "namespace": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "integer"
+                      },
+                      "descriptor": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "html": {
+                            "type": "string"
+                          },
+                          "pdfHtml": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "created": {
+                        "type": "string"
+                      },
+                      "modified": {
+                        "type": "string"
+                      },
+                      "published": {
+                        "type": "boolean"
+                      },
+                      "completed": {
+                        "type": "boolean"
+                      },
+                      "aborted": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "rejected": {
+                    "type": "boolean"
+                  },
+                  "signed": {
+                    "type": "boolean"
+                  },
+                  "trashed": {
+                    "type": "boolean"
+                  },
+                  "created": {
+                    "type": "string"
+                  },
+                  "modified": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "examples": {
+              "application/json": [
+                {
+                  "id": "55a2d00d0ee10e0015e6f3cb",
+                  "uid": "/envelopes/55a2d00c0ee10e0015e6f3ca/documents/55a2d00d0ee10e0015e6f3cb",
+                  "namespace": "/envelopes/55a2d00c0ee10e0015e6f3ca",
+                  "version": 2,
+                  "descriptor": {
+                    "attachments": [
+                      {
+                        "label": "Attachment",
+                        "numMax": 10,
+                        "numMin": 0,
+                        "hash": 1
+                      }
+                    ],
+                    "flow": {
+                      "id": "/flows/acme",
+                      "name": "ACMEFlow"
+                    },
+                    "hash": 1,
+                    "numMax": 1,
+                    "numMin": 1,
+                    "roles": [],
+                    "template": {
+                      "type": "iframe",
+                      "html": "/lib/iframes/acme",
+                      "pdfHtml": "/acme/acme-pdf-print.marko"
+                    },
+                    "label": "ACME",
+                    "type": "template",
+                    "instances": [],
+                    "mandatory": true
+                  },
+                  "source": "template",
+                  "template": {
+                    "id": "55a2d00d0ee10e0015e6f3cc",
+                    "uid": "/envelopes/55a2d00c0ee10e0015e6f3ca/documents/55a2d00d0ee10e0015e6f3cb/templates/55a2d00d0ee10e0015e6f3cc",
+                    "namespace": "/envelopes/55a2d00c0ee10e0015e6f3ca/documents/55a2d00d0ee10e0015e6f3cb",
+                    "version": 2,
+                    "descriptor": {
+                      "type": "iframe",
+                      "html": "/lib/iframes/acme",
+                      "pdfHtml": "/acme/acme-pdf-print.marko"
+                    },
+                    "created": "2017-02-14T09:38:21.058Z",
+                    "modified": "2017-02-14T09:38:21.058Z",
+                    "published": false,
+                    "completed": false,
+                    "aborted": false
+                  },
+                  "name": "ACME",
+                  "rejected": false,
+                  "signed": false,
+                  "trashed": false,
+                  "created": "2017-02-14T09:38:21.056Z",
+                  "modified": "2017-02-14T09:38:21.056Z"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/documents/{document-id}": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "document-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_envelopes-envelope-id-documents-document-id",
+        "summary": "GET /envelopes/{envelope-id}/documents/{document-id}",
+        "tags": [
+          "Documents",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "null"
+            }
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "namespace": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "integer"
+                },
+                "descriptor": {
+                  "type": "object",
+                  "properties": {
+                    "attachments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "numMax": {
+                            "type": "integer"
+                          },
+                          "numMin": {
+                            "type": "integer"
+                          },
+                          "hash": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "flow": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "hash": {
+                      "type": "integer"
+                    },
+                    "numMax": {
+                      "type": "integer"
+                    },
+                    "numMin": {
+                      "type": "integer"
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    },
+                    "template": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "html": {
+                          "type": "string"
+                        },
+                        "pdfHtml": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "instances": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    },
+                    "mandatory": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "source": {
+                  "type": "string"
+                },
+                "template": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "string"
+                    },
+                    "namespace": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "integer"
+                    },
+                    "descriptor": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "html": {
+                          "type": "string"
+                        },
+                        "pdfHtml": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "created": {
+                      "type": "string"
+                    },
+                    "modified": {
+                      "type": "string"
+                    },
+                    "published": {
+                      "type": "boolean"
+                    },
+                    "completed": {
+                      "type": "boolean"
+                    },
+                    "aborted": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "rejected": {
+                  "type": "boolean"
+                },
+                "signed": {
+                  "type": "boolean"
+                },
+                "trashed": {
+                  "type": "boolean"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "modified": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "id": "55a2d00d0ee10e0015e6f3cb",
+                "uid": "/envelopes/55a2d00c0ee10e0015e6f3ca/documents/55a2d00d0ee10e0015e6f3cb",
+                "namespace": "/envelopes/55a2d00c0ee10e0015e6f3ca",
+                "version": 2,
+                "descriptor": {
+                  "attachments": [
+                    {
+                      "label": "Attachment",
+                      "numMax": 10,
+                      "numMin": 0,
+                      "hash": 1
+                    }
+                  ],
+                  "flow": {
+                    "id": "/flows/acme",
+                    "name": "AcmeFlow"
+                  },
+                  "hash": 1,
+                  "numMax": 1,
+                  "numMin": 1,
+                  "roles": [],
+                  "template": {
+                    "type": "iframe",
+                    "html": "/lib/iframes/acme",
+                    "pdfHtml": "/acme/acme-pdf-print.marko"
+                  },
+                  "label": "ACME",
+                  "type": "template",
+                  "instances": [],
+                  "mandatory": true
+                },
+                "source": "template",
+                "template": {
+                  "id": "55a2d00d0ee10e0015e6f3cc",
+                  "uid": "/envelopes/55a2d00c0ee10e0015e6f3ca/documents/55a2d00d0ee10e0015e6f3cb/templates/55a2d00d0ee10e0015e6f3cc",
+                  "namespace": "/envelopes/55a2d00c0ee10e0015e6f3ca/documents/55a2d00d0ee10e0015e6f3cb",
+                  "version": 2,
+                  "descriptor": {
+                    "type": "iframe",
+                    "html": "/lib/iframes/acme",
+                    "pdfHtml": "/acme/acme-pdf-print.marko"
+                  },
+                  "created": "2017-02-14T09:38:21.058Z",
+                  "modified": "2017-02-14T09:38:21.058Z",
+                  "published": false,
+                  "completed": false,
+                  "aborted": false
+                },
+                "name": "ACME",
+                "rejected": false,
+                "signed": false,
+                "trashed": false,
+                "created": "2017-02-14T09:38:21.056Z",
+                "modified": "2017-02-14T09:38:21.056Z"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "DELETE_envelopes-envelope-id-documents-document-id",
+        "summary": "DELETE /envelopes/{envelope-id}/documents/{document-id}",
+        "tags": [
+          "Documents"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/documents/{document-id}/files/{file-id}": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "document-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "file-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_envelopes-envelope-id-documents-document-id-files-file-id",
+        "summary": "GET /envelopes/{envelope-id}/documents/{document-id}/files/{file-id}",
+        "tags": [
+          "Documents"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "null"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "fileType": {
+                  "type": "string"
+                },
+                "storagePath": {
+                  "type": "string"
+                },
+                "uploadedAt": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "owners": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "uid": {
+                        "type": "string"
+                      },
+                      "_id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "namespace": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "name": "TestRoy.pdf",
+                "mimeType": "application/pdf",
+                "fileType": "signedDocument",
+                "storagePath": "envelopes/58aefa348b8be10016a4be29/documents/58aefa3f8b8be10016a4be2a/files/58aefc8c1c5426001454cc2f",
+                "uploadedAt": "2017-02-23T15:15:24.998Z",
+                "created": "2017-02-23T15:15:24.997Z",
+                "owners": [
+                  {
+                    "uid": "/system/serviceverified-pdf-service",
+                    "_id": "58aefc8c1c5426001454cc34"
+                  }
+                ],
+                "namespace": "/envelopes/58aefa348b8be10016a4be29/documents/58aefa3f8b8be10016a4be2a",
+                "uid": "/envelopes/58aefa348b8be10016a4be29/documents/58aefa3f8b8be10016a4be2a/files/58aefc8c1c5426001454cc2f"
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "message": "Unauthorized"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/documents/{document-id}/files/{file-id}/url": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "document-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "file-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_envelopes-envelope-id-documents-document-id-files-file-id-url",
+        "summary": "GET /envelopes/{envelope-id}/documents/{document-id}/files/{file-id}/url",
+        "tags": [
+          "Documents"
+        ],
+        "produces": [
+          "application/pdf"
+        ],
+        "parameters": [
+          {
+            "name": "asObject",
+            "in": "query",
+            "type": "boolean"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "null"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/documents/{document-id}/status/aborted": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "document-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "post": {
+        "operationId": "POST_envelopes-envelope-id-documents-document-id-status-aborted",
+        "summary": "POST /envelopes/{envelope-id}/documents/{document-id}/status/aborted",
+        "tags": [
+          "Documents"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/query-new/envelopes/{envelope-id}": {
+      "get": {
+        "operationId": "GET_query-envelope",
+        "summary": "Querying a single envelope",
+        "description": "Returns a single envelope by id. The response is an envelope object rather than an array, and the filtering, pagination and sorting parameters do not apply.",
+        "tags": [
+          "Query"
+        ],
+        "parameters": [
+          {
+            "name": "envelope-id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "description": "Envelope. Fields are the same as those returned by GET /api/query-new/envelopes.",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "expired": {
+                  "type": "boolean",
+                  "description": "Calculated from the envelope's expiration date at request time, so it reflects the current expiry state."
+                },
+                "expiration": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Date and time when the envelope expires (ISO 8601)."
+                },
+                "published": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "aborted": {
+                  "type": "boolean"
+                },
+                "trashed": {
+                  "type": "boolean"
+                },
+                "sequentialSigning": {
+                  "type": "boolean"
+                },
+                "automaticReminders": {
+                  "type": "boolean"
+                },
+                "descriptor": {
+                  "type": "string"
+                },
+                "metadata": {
+                  "type": "object"
+                },
+                "documents": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/QueryEnvelopeDocument"
+                  }
+                },
+                "sender": {
+                  "type": "object"
+                },
+                "recipients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      },
+                      "givenName": {
+                        "type": "string"
+                      },
+                      "familyName": {
+                        "type": "string"
+                      },
+                      "order": {
+                        "type": "integer"
+                      },
+                      "signingMethod": {
+                        "type": "string"
+                      },
+                      "notifications": {
+                        "type": "object",
+                        "description": "Notification objects keyed by notification id. Each key is the notification's own id, which is also present as id inside the object.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "uid": {
+                              "type": "string"
+                            },
+                            "namespace": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            },
+                            "order": {
+                              "type": "integer"
+                            },
+                            "status": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "object"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller has no access policy for this envelope"
+          },
+          "404": {
+            "description": "No envelope with that id"
+          }
+        }
+      }
+    },
+    "/query-new/envelopes": {
+      "get": {
+        "operationId": "GET_query-envelopes",
+        "summary": "Querying all envelopes",
+        "tags": [
+          "Query",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "filters",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "type": "integer"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "modified": {
+                    "type": "string"
+                  },
+                  "created": {
+                    "type": "string"
+                  },
+                  "expiration": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Date and time when the envelope expires (ISO 8601)."
+                  },
+                  "descriptor": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "integer"
+                  },
+                  "uid": {
+                    "type": "string"
+                  },
+                  "documents": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/QueryEnvelopeDocument"
+                    }
+                  },
+                  "recipients": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "uid": {
+                          "type": "string"
+                        },
+                        "namespace": {
+                          "type": "string"
+                        },
+                        "created": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "action": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "familyName": {
+                          "type": "string"
+                        },
+                        "givenName": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "signingMethod": {
+                          "type": "string"
+                        },
+                        "order": {
+                          "type": "integer"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "modified": {
+                          "type": "string"
+                        },
+                        "notifications": {
+                          "type": "object",
+                          "description": "Notification objects keyed by notification id. Each key is the notification's own id, which is also present as id inside the object.",
+                          "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "uid": {
+                                "type": "string"
+                              },
+                              "namespace": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "order": {
+                                "type": "integer"
+                              },
+                              "status": {
+                                "type": "string"
+                              },
+                              "details": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "automaticReminders": {
+                    "type": "boolean"
+                  },
+                  "sequentialSigning": {
+                    "type": "boolean"
+                  },
+                  "trashed": {
+                    "type": "boolean"
+                  },
+                  "aborted": {
+                    "type": "boolean"
+                  },
+                  "completed": {
+                    "type": "boolean"
+                  },
+                  "published": {
+                    "type": "boolean"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {}
+                    }
+                  },
+                  "owners": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "uid": {
+                          "type": "string"
+                        },
+                        "givenName": {
+                          "type": "string"
+                        },
+                        "familyName": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "sender": {
+                    "type": "object",
+                    "properties": {
+                      "givenName": {
+                        "type": "string"
+                      },
+                      "familyName": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      },
+                      "uid": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "expired": {
+                    "type": "boolean",
+                    "description": "Calculated from the envelope's expiration date at request time, so it reflects the current expiry state."
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "examples": {
+              "application/json": [
+                {
+                  "modified": "2017-02-14T09:38:20.104Z",
+                  "created": "2017-02-14T09:38:20.104Z",
+                  "descriptor": "587e428c182d8b001554157e",
+                  "version": 26240,
+                  "uid": "/envelopes/51a2d00c0ee10e0015e6f3ca",
+                  "documents": [
+                    {
+                      "uid": "/envelopes/51a2d00c0ee10e0015e6f3ca/documents/51a2d00d0ee10e0015e6f3cb",
+                      "namespace": "/envelopes/51a2d00c0ee10e0015e6f3ca",
+                      "source": "template",
+                      "created": "2017-02-14T09:38:21.056Z",
+                      "descriptor": {
+                        "attachments": [
+                          {
+                            "label": "Attachment",
+                            "numMax": 10,
+                            "numMin": 0,
+                            "hash": 1
+                          }
+                        ],
+                        "flow": {
+                          "id": "/flows/acme",
+                          "name": "ACMEFlow"
+                        },
+                        "hash": 1,
+                        "numMax": 1,
+                        "numMin": 1,
+                        "roles": [],
+                        "template": {
+                          "type": "iframe",
+                          "html": "/lib/iframes/acme",
+                          "pdfHtml": "/acme/acme-pdf-print.marko"
+                        },
+                        "label": "ACME",
+                        "type": "template",
+                        "instances": [],
+                        "mandatory": true
+                      },
+                      "name": "ACME",
+                      "id": "51a2d00d0ee10e0015e6f3cb",
+                      "modified": "2017-02-14T09:38:21.056Z"
+                    }
+                  ],
+                  "recipients": [
+                    {
+                      "uid": "/envelopes/51a2d00c0ee10e0015e6f3ca/recipients/51a2d28a0ee10e0015e6f3d2",
+                      "namespace": "/envelopes/51a2d00c0ee10e0015e6f3ca",
+                      "created": "2017-02-14T09:48:58.813Z",
+                      "role": {
+                        "name": "client",
+                        "action": "sign",
+                        "label": "Kunde"
+                      },
+                      "familyName": "asdsa",
+                      "givenName": "sadsa",
+                      "language": "en",
+                      "email": "asd@sadasd",
+                      "signingMethod": "bankid-no",
+                      "order": 200,
+                      "id": "51a2d28a0ee10e0015e6f3d2",
+                      "modified": "2017-02-14T09:48:58.813Z"
+                    }
+                  ],
+                  "automaticReminders": false,
+                  "sequentialSigning": true,
+                  "trashed": false,
+                  "aborted": false,
+                  "completed": false,
+                  "published": false,
+                  "tags": [],
+                  "owners": [
+                    {
+                      "uid": "/users/5121fd6a766c461400d68222",
+                      "givenName": "Kare",
+                      "familyName": "Winther",
+                      "email": "kare.winther@rykogreis.no",
+                      "language": "en"
+                    }
+                  ],
+                  "sender": {
+                    "givenName": "Kare",
+                    "familyName": "Winther",
+                    "email": "kare.winther@rykogreis.no",
+                    "uid": "/users/5121fd6a766c461400d68222"
+                  },
+                  "expired": false,
+                  "id": "51a2d00c0ee10e0015e6f3ca"
+                }
+              ]
+            }
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/companies/{company-id}": {
+      "parameters": [
+        {
+          "name": "company-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_companies-company-id",
+        "summary": "GET /companies/{company-id}",
+        "tags": [
+          "Companies",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "regNumber": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "string"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "zipCode": {
+                  "type": "string"
+                },
+                "logo": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "name": "ACME AS",
+                "regNumber": "995011735",
+                "created": "2016-11-08T16:28:39.366Z",
+                "modified": "2016-12-19T15:23:08.088Z",
+                "address": "Torkesgate 6",
+                "city": "Oslo",
+                "zipCode": "0160",
+                "logo": "https://www.dropbox.com/s/sz76stc09i6ntlg/acme-logo.png?dl=1",
+                "country": "Norway",
+                "uid": "/companies/5121fd377923e91300fe0c0a",
+                "id": "5121fd377923e91300fe0c0a"
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "code": 401,
+                "message": "Request Unauthorized, Unauthorized"
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "message": "Company not found."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/companies/{company-id}/users/{user-id}/settings": {
+      "parameters": [
+        {
+          "name": "company-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "user-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_companies-company-id-users-user-id-settings",
+        "summary": "GET /companies/{company-id}/users/{user-id}/settings",
+        "tags": [
+          "Companies"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "global": {
+                  "type": "string"
+                },
+                "preferences": {
+                  "type": "object",
+                  "properties": {
+                    "signatoryLanguage": {
+                      "type": "string"
+                    },
+                    "greeting": {
+                      "type": "string"
+                    },
+                    "signingMethod": {
+                      "type": "string"
+                    },
+                    "reminderOffset": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "global": "global",
+                "preferences": {
+                  "signatoryLanguage": "en",
+                  "greeting": "Company Greeting",
+                  "signingMethod": "bankid-no",
+                  "reminderOffset": "1"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelope-descriptors/default/envelopes": {
+      "post": {
+        "operationId": "POST_envelope-descriptors-default-envelopes",
+        "summary": "POST /envelope-descriptors/default/envelopes",
+        "tags": [
+          "Envelope-descriptors",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "pattern": "application\\/json"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/envelope-descriptors/{envelope-descriptor-id}/envelopes": {
+      "parameters": [
+        {
+          "name": "envelope-descriptor-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "post": {
+        "operationId": "POST_envelope-descriptors-envelope-descriptor-id-envelopes",
+        "summary": "POST /envelope-descriptors/{envelope-descriptor-id}/envelopes",
+        "tags": [
+          "Envelope-descriptors",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "sender": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "givenName": {
+                      "type": "string"
+                    },
+                    "familyName": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "automaticReminders": {
+                  "type": "number"
+                },
+                "expiration": {
+                  "type": "string"
+                },
+                "documents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "hash": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            },
+            "examples": {
+              "application/json": {
+                "uid": "/envelopes/2345"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelope-descriptors/default": {
+      "get": {
+        "operationId": "GET_envelope-descriptors-default",
+        "summary": "GET /envelope-descriptors/default",
+        "tags": [
+          "Envelope-descriptors",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "filters",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "integer"
+                  },
+                  "uid": {
+                    "type": "string"
+                  },
+                  "deleted": {
+                    "type": "boolean"
+                  },
+                  "public": {
+                    "type": "boolean"
+                  },
+                  "documents": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "hash": {
+                          "type": "integer"
+                        },
+                        "numMax": {
+                          "type": "integer"
+                        },
+                        "numMin": {
+                          "type": "integer"
+                        },
+                        "template": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "html": {
+                              "type": "string"
+                            },
+                            "pdfHtml": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "action": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "methods": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "numMin": {
+                          "type": "integer"
+                        },
+                        "numMax": {
+                          "type": "integer"
+                        },
+                        "roleName": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "owners": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "uid": {
+                          "type": "string"
+                        },
+                        "givenName": {
+                          "type": "string"
+                        },
+                        "familyName": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "flow": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "expired": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "examples": {
+              "application/json": [
+                {
+                  "name": "acme",
+                  "version": 101,
+                  "uid": "/descriptors/51ac0aba43e4120015161006",
+                  "deleted": false,
+                  "public": false,
+                  "documents": [
+                    {
+                      "hash": 1,
+                      "numMax": 1,
+                      "numMin": 1,
+                      "template": {
+                        "type": "iframe",
+                        "html": "/lib/iframes/acme",
+                        "pdfHtml": "/acme/acme-pdf-print.marko"
+                      },
+                      "label": "acme",
+                      "type": "template"
+                    }
+                  ],
+                  "roles": [
+                    {
+                      "action": {
+                        "type": "sign",
+                        "methods": [
+                          "bankid-no"
+                        ]
+                      },
+                      "label": "Public template signer",
+                      "numMin": 1,
+                      "numMax": 10,
+                      "roleName": "client"
+                    }
+                  ],
+                  "owners": [
+                    {
+                      "uid": "/users/582831f3766c461400d68252",
+                      "givenName": "Radu",
+                      "familyName": "Popescu",
+                      "email": "radu@popescu.com",
+                      "language": "en"
+                    }
+                  ],
+                  "flow": {
+                    "id": "/flows/acme",
+                    "name": "acme"
+                  },
+                  "expired": false,
+                  "id": "51ac0aba43e4120015161006"
+                }
+              ]
+            }
+          },
+          "404": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "err": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "err": "Envelope not found."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelope-descriptors/{envelope-descriptor-id}": {
+      "parameters": [
+        {
+          "name": "envelope-descriptor-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_envelope-descriptors-envelope-descriptor-id",
+        "summary": "GET /envelope-descriptors/{envelope-descriptor-id}",
+        "tags": [
+          "Envelope-descriptors",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "null"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "integer"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "deleted": {
+                  "type": "boolean"
+                },
+                "public": {
+                  "type": "boolean"
+                },
+                "documents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "attachments": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "numMax": {
+                              "type": "integer"
+                            },
+                            "numMin": {
+                              "type": "integer"
+                            },
+                            "hash": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      },
+                      "flow": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "hash": {
+                        "type": "integer"
+                      },
+                      "numMax": {
+                        "type": "integer"
+                      },
+                      "numMin": {
+                        "type": "integer"
+                      },
+                      "roles": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {}
+                        }
+                      },
+                      "template": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "html": {
+                            "type": "string"
+                          },
+                          "pdfHtml": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "methods": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "numMax": {
+                        "type": "integer"
+                      },
+                      "numMin": {
+                        "type": "integer"
+                      },
+                      "roleName": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "owners": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "uid": {
+                        "type": "string"
+                      },
+                      "givenName": {
+                        "type": "string"
+                      },
+                      "familyName": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      },
+                      "language": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "flow": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "expired": {
+                  "type": "boolean"
+                },
+                "id": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "name": "ACME",
+                "version": 75,
+                "uid": "/descriptors/517e428c182d8b001554157e",
+                "deleted": false,
+                "public": false,
+                "documents": [
+                  {
+                    "attachments": [
+                      {
+                        "label": "Attachment",
+                        "numMax": 10,
+                        "numMin": 0,
+                        "hash": 1
+                      }
+                    ],
+                    "flow": {
+                      "id": "/flows/acme",
+                      "name": "ACMEFlow"
+                    },
+                    "hash": 1,
+                    "numMax": 1,
+                    "numMin": 1,
+                    "roles": [],
+                    "template": {
+                      "type": "iframe",
+                      "html": "/lib/iframes/acme",
+                      "pdfHtml": "/acme/acme-pdf-print.marko"
+                    },
+                    "label": "ACME",
+                    "type": "template"
+                  }
+                ],
+                "roles": [
+                  {
+                    "action": {
+                      "type": "sign",
+                      "methods": [
+                        "email"
+                      ]
+                    },
+                    "label": "Kunde",
+                    "numMax": 3,
+                    "numMin": 1,
+                    "roleName": "client"
+                  }
+                ],
+                "owners": [
+                  {
+                    "uid": "/users/5821fd6a766c461400d68222",
+                    "givenName": "Kare",
+                    "familyName": "Winther",
+                    "email": "kare.winther@rykogreis.no",
+                    "language": "en"
+                  }
+                ],
+                "flow": {
+                  "id": "/flows/acme",
+                  "name": "ACMEFlow"
+                },
+                "expired": false,
+                "id": "517e428c182d81001554157e"
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "err": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "err": "Envelope not found."
+              }
+            }
+          },
+          "500": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "err": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "err": "Cast to ObjectId failed for value \"undefined\" at path \"_id\" for model \"descriptor\""
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelope-descriptors": {
+      "get": {
+        "operationId": "GET_envelope-descriptors",
+        "summary": "GET /envelope-descriptors",
+        "tags": [
+          "Envelope-descriptors",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "filters",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": true,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "integer"
+                  },
+                  "uid": {
+                    "type": "string"
+                  },
+                  "deleted": {
+                    "type": "boolean"
+                  },
+                  "public": {
+                    "type": "boolean"
+                  },
+                  "documents": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "hash": {
+                          "type": "integer"
+                        },
+                        "numMax": {
+                          "type": "integer"
+                        },
+                        "numMin": {
+                          "type": "integer"
+                        },
+                        "template": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "html": {
+                              "type": "string"
+                            },
+                            "pdfHtml": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "action": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "methods": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "numMin": {
+                          "type": "integer"
+                        },
+                        "numMax": {
+                          "type": "integer"
+                        },
+                        "roleName": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "owners": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "uid": {
+                          "type": "string"
+                        },
+                        "givenName": {
+                          "type": "string"
+                        },
+                        "familyName": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "flow": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "expired": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "examples": {
+              "application/json": [
+                {
+                  "name": "acme",
+                  "version": 101,
+                  "uid": "/descriptors/51ac0aba43e4120015161006",
+                  "deleted": false,
+                  "public": false,
+                  "documents": [
+                    {
+                      "hash": 1,
+                      "numMax": 1,
+                      "numMin": 1,
+                      "template": {
+                        "type": "iframe",
+                        "html": "/lib/iframes/acme",
+                        "pdfHtml": "/acme/acme-pdf-print.marko"
+                      },
+                      "label": "acme",
+                      "type": "template"
+                    }
+                  ],
+                  "roles": [
+                    {
+                      "action": {
+                        "type": "sign",
+                        "methods": [
+                          "bankid-no"
+                        ]
+                      },
+                      "label": "Public template signer",
+                      "numMin": 1,
+                      "numMax": 10,
+                      "roleName": "client"
+                    }
+                  ],
+                  "owners": [
+                    {
+                      "uid": "/users/582831f3766c461400d68252",
+                      "givenName": "Radu",
+                      "familyName": "Popescu",
+                      "email": "radu@popescu.com",
+                      "language": "en"
+                    }
+                  ],
+                  "flow": {
+                    "id": "/flows/acme",
+                    "name": "acme"
+                  },
+                  "expired": false,
+                  "id": "51ac0aba43e4120015161006"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_envelopes-envelope-id",
+        "summary": "GET /envelopes/{envelope-id}",
+        "tags": [
+          "Envelopes",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "null"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "namespace": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "integer"
+                },
+                "flow": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "descriptor": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "integer"
+                    },
+                    "flow": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "roleName": {
+                            "type": "string"
+                          },
+                          "numMin": {
+                            "type": "integer"
+                          },
+                          "numMax": {
+                            "type": "integer"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "action": {
+                            "type": "object",
+                            "properties": {
+                              "methods": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "type": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "documents": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "roles": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            }
+                          },
+                          "numMin": {
+                            "type": "integer"
+                          },
+                          "numMax": {
+                            "type": "integer"
+                          },
+                          "hash": {
+                            "type": "integer"
+                          },
+                          "attachments": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "role": {
+                                  "type": "string"
+                                },
+                                "numMin": {
+                                  "type": "integer"
+                                },
+                                "numMax": {
+                                  "type": "integer"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "defaultValues": {
+                      "type": "object",
+                      "properties": {
+                        "signer": {
+                          "type": "object",
+                          "properties": {
+                            "order": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "reviewer": {
+                          "type": "object",
+                          "properties": {
+                            "order": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "public": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "sender": {
+                  "type": "object",
+                  "properties": {
+                    "uid": {
+                      "type": "string"
+                    },
+                    "givenName": {
+                      "type": "string"
+                    },
+                    "familyName": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "published": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "aborted": {
+                  "type": "boolean"
+                },
+                "trashed": {
+                  "type": "boolean"
+                },
+                "sequentialSigning": {
+                  "type": "boolean"
+                },
+                "automaticReminders": {
+                  "type": "integer"
+                },
+                "created": {
+                  "type": "string"
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "expiration": {
+                  "type": "string",
+                  "description": "The date and time when the envelope expires."
+                },
+                "expired": {
+                  "type": "boolean",
+                  "description": "Stored value, only updated when a new event occurs on the envelope, so it can still be false after the expiration date has passed. Use GET /api/query-new/envelopes/{envelope-id} to get the current expiry state."
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "id": "ByYEeb7eW",
+                "uid": "/envelopes/ByYEeb7eW",
+                "namespace": "",
+                "version": 0,
+                "flow": {
+                  "id": "/flows/default",
+                  "name": "/flows/default"
+                },
+                "descriptor": {
+                  "id": "default",
+                  "uid": "/descriptors/default",
+                  "version": 0,
+                  "flow": {
+                    "id": "/flows/default",
+                    "name": "/flows/default"
+                  },
+                  "name": "Default",
+                  "roles": [
+                    {
+                      "roleName": "signer",
+                      "numMin": 1,
+                      "numMax": 100,
+                      "label": "Signer",
+                      "action": {
+                        "methods": [
+                          "bankid-se",
+                          "bankid-no",
+                          "email"
+                        ],
+                        "type": "sign"
+                      }
+                    },
+                    {
+                      "roleName": "reviewer",
+                      "numMin": 0,
+                      "numMax": 100,
+                      "label": "Reviewer",
+                      "action": {
+                        "methods": [
+                          "email"
+                        ],
+                        "type": "review"
+                      }
+                    }
+                  ],
+                  "documents": [
+                    {
+                      "type": "file",
+                      "roles": [],
+                      "numMin": 1,
+                      "numMax": 10,
+                      "hash": 1,
+                      "attachments": [
+                        {
+                          "role": "_prefill",
+                          "numMin": 0,
+                          "numMax": 20,
+                          "label": "Attachment"
+                        }
+                      ]
+                    }
+                  ],
+                  "defaultValues": {
+                    "signer": {
+                      "order": 100000
+                    },
+                    "reviewer": {
+                      "order": 100
+                    }
+                  },
+                  "public": false
+                },
+                "sender": {
+                  "uid": "/users/AAAAAAA",
+                  "givenName": "AAAA",
+                  "familyName": "AAAA",
+                  "email": "AAAA@AAAAA.com"
+                },
+                "published": false,
+                "completed": false,
+                "aborted": false,
+                "trashed": false,
+                "sequentialSigning": true,
+                "automaticReminders": 0,
+                "created": "2017-05-12T09:28:17.467Z",
+                "modified": "2017-05-12T09:28:17.467Z"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "PUT_envelopes-envelope-id",
+        "summary": "PUT /envelopes/{envelope-id}",
+        "tags": [
+          "Envelopes"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "sequentialSigning": {
+                  "type": "boolean"
+                }
+              },
+              "example": {
+                "sequentialSigning": true
+              }
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "DELETE_envelopes-envelope-id",
+        "summary": "DELETE /envelopes/{envelope-id}",
+        "tags": [
+          "Envelopes"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/recipients": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "post": {
+        "operationId": "POST_envelopes-envelope-id-recipients",
+        "summary": "POST /envelopes/{envelope-id}/recipients",
+        "tags": [
+          "Envelopes",
+          "cleaned"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "givenName": {
+                  "type": "string"
+                },
+                "familyName": {
+                  "type": "string"
+                },
+                "language": {
+                  "type": "string",
+                  "pattern": "^[a-z]{2}_[A-Z]{2}$"
+                },
+                "signingMethod": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "notificationMethod": {
+                  "type": "string"
+                },
+                "order": {
+                  "type": "integer"
+                },
+                "role": {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "name"
+                  ]
+                },
+                "secure": {
+                  "type": "boolean"
+                },
+                "ssn": {
+                  "type": "string"
+                },
+                "bank": {
+                  "type": "string"
+                },
+                "secureProvider": {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "documentNumber": {
+                      "type": "string",
+                      "description": "Passport or ID card number, used by the passport-reader method"
+                    }
+                  }
+                },
+                "sms": {
+                  "type": "boolean"
+                },
+                "telephone": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "givenName",
+                "familyName",
+                "language",
+                "email"
+              ],
+              "example": {
+                "givenName": "Jack",
+                "familyName": "Sparrowsen",
+                "language": "nb_NO",
+                "signingMethod": "bankid-no",
+                "email": "jacksparrowsen22@gmail.com",
+                "sms": false,
+                "telephone": "+47757645899",
+                "notificationMethod": "email",
+                "order": 1,
+                "role": {
+                  "action": "sign",
+                  "label": "Signer",
+                  "name": "signer"
+                }
+              }
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "GET_envelopes-envelope-id-recipients",
+        "summary": "GET /envelopes/{envelope-id}/recipients",
+        "tags": [
+          "Envelopes"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/publish-status": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "put": {
+        "operationId": "PUT_envelopes-envelope-id-publish-status",
+        "summary": "PUT /envelopes/{envelope-id}/publish-status",
+        "tags": [
+          "Envelopes"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "published": {
+                  "type": "boolean"
+                }
+              },
+              "example": {
+                "published": true
+              }
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/jobs/get.sign.link": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "post": {
+        "operationId": "POST_envelopes-envelope-id-jobs-get-sign-link",
+        "summary": "POST /envelopes/{envelope-id}/jobs/get.sign.link",
+        "tags": [
+          "Envelopes"
+        ],
+        "description": "Implementation is flow specific and may be missing for your specific flow.\nThis description is only valid for default flow and the flows that inherit from it.\n\nAlso response object is for example getSignLink.recipient['SJc9tJ6fd'].url so keep a reference to the recipientId you want the signLink from.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "recipient": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "redirectTo": {
+                  "type": "string",
+                  "description": "Full URL to redirect the user to after sign.",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "getSignLink": {
+                  "type": "object",
+                  "properties": {
+                    "recipient": {
+                      "type": "object",
+                      "properties": {
+                        "{recipient-id}": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "getSignLink": {
+                  "recipient": {
+                    "Bk3k9pmrr": {
+                      "url": "https://app.verified.eu/#/sign/envelopes/S1hCYa7rr?lang=en_EN&redirect_to=https%3A%2F%2Fwww.verified.eu%2Fno%2F&access_token=ey..."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{param1}/jobs/send.notification": {
+      "parameters": [
+        {
+          "name": "param1",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "post": {
+        "operationId": "POST_envelopes-param1-jobs-send-notification",
+        "summary": "POST /envelopes/{envelope-id}/jobs/send.notification",
+        "tags": [
+          "Envelopes",
+          "cleaned"
+        ],
+        "description": "Implementation is flow specific may even be missing.\nThis description is only valid for default flow and the flows that inherit from it.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "envelope": {
+                  "type": "object",
+                  "properties": {
+                    "greeting": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "recipient": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "envelope": {
+                  "greeting": "Hi, please make sure you sign before the date. :)"
+                },
+                "recipient": {
+                  "id": "H1dOBJwe-"
+                }
+              }
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "",
+            "schema": {
+              "type": "null"
+            },
+            "examples": {
+              "application/json": null
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/recipients/{recipient-id}": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "recipient-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_envelopes-envelope-id-recipients-recipient-id",
+        "summary": "GET /envelopes/{envelope-id}/recipients/{recipient-id}",
+        "tags": [
+          "Envelopes"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "namespace": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "integer"
+                },
+                "givenName": {
+                  "type": "string"
+                },
+                "familyName": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "telephone": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "signingMethod": {
+                  "type": "string"
+                },
+                "secure": {
+                  "type": "boolean"
+                },
+                "notificationMethod": {
+                  "type": "string"
+                },
+                "notifications": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "namespace": {
+                      "type": "string"
+                    },
+                    "uid": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "subject": {
+                          "type": "string"
+                        },
+                        "toEmail": {
+                          "type": "string"
+                        },
+                        "submittedAt": {
+                          "type": "string"
+                        },
+                        "messageId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "language": {
+                  "type": "string"
+                },
+                "demandAttachment": {
+                  "type": "boolean"
+                },
+                "notified": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "order": {
+                  "type": "integer"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "id": "58b077198b8be10016a4be3e",
+                "uid": "/envelopes/58b06e618b8be10016a4be3b/recipients/58b077198b8be10016a4be3e",
+                "namespace": "/envelopes/58b06e618b8be10016a4be3b",
+                "version": 4,
+                "givenName": "ad",
+                "familyName": "sada",
+                "email": "as@asdasd",
+                "role": {
+                  "name": "client",
+                  "action": "sign",
+                  "label": "Kunde"
+                },
+                "signingMethod": "email",
+                "language": "en",
+                "demandAttachment": false,
+                "notified": false,
+                "completed": false,
+                "order": 100
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "PUT_envelopes-envelope-id-recipients-recipient-id",
+        "summary": "PUT /envelopes/{envelope-id}/recipients/{recipient-id}",
+        "tags": [
+          "Envelopes"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "givenName": {
+                  "type": "string"
+                },
+                "familyName": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "signingMethod": {
+                  "type": "string"
+                },
+                "language": {
+                  "type": "string"
+                },
+                "order": {
+                  "type": "integer"
+                },
+                "secure": {
+                  "type": "boolean"
+                },
+                "ssn": {
+                  "type": "string"
+                },
+                "bank": {
+                  "type": "string"
+                },
+                "secureProvider": {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "documentNumber": {
+                      "type": "string",
+                      "description": "Passport or ID card number, used by the passport-reader method"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "givenName": "newGivenName",
+                "familyName": "newFamilyName",
+                "email": "newemail@email.com",
+                "role": {
+                  "name": "signer",
+                  "action": "sign",
+                  "label": "some label for UI"
+                },
+                "signingMethod": "email",
+                "language": "sv_SE",
+                "order": 10
+              }
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/trash-status": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "put": {
+        "operationId": "PUT_envelopes-envelope-id-trash-status",
+        "summary": "PUT /envelopes/{envelope-id}/trash-status",
+        "tags": [
+          "Envelopes"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "comment": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/envelopes/{envelope-id}/abort-status": {
+      "parameters": [
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "put": {
+        "operationId": "PUT_envelopes-envelope-id-abort-status",
+        "summary": "PUT /envelopes/{envelope-id}/abort-status",
+        "tags": [
+          "Envelopes"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "comment": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "x-namespace",
+            "in": "header",
+            "required": false,
+            "type": "string",
+            "pattern": "^\\/companies\\/[^/]+$"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "/flows/{flow-id}/jobs/{envelope-id}": {
+      "parameters": [
+        {
+          "name": "flow-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "envelope-id",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "get": {
+        "operationId": "GET_flows-flow-id-jobs-envelope-id",
+        "summary": "GET /flows/{flow-id}/jobs/{envelope-id}",
+        "tags": [
+          "Flows",
+          "cleaned"
+        ],
+        "description": "Interrogating a flow's state",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "null"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nextSignatory": {
+                  "type": "object",
+                  "properties": {
+                    "signLink": {
+                      "type": "string"
+                    },
+                    "recipient": {
+                      "type": "object",
+                      "properties": {
+                        "uid": {
+                          "type": "string"
+                        },
+                        "namespace": {
+                          "type": "string"
+                        },
+                        "created": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "action": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "familyName": {
+                          "type": "string"
+                        },
+                        "givenName": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "signingMethod": {
+                          "type": "string"
+                        },
+                        "order": {
+                          "type": "integer"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "modified": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "nextSignatory": {
+                  "signLink": "https://app.verified.eu/checkout/...",
+                  "recipient": {
+                    "uid": "/envelopes/51a2d00c0ee10e0015e6f3ca/recipients/51a2d28a0ee10e0015e6f3d2",
+                    "namespace": "/envelopes/51a2d00c0ee10e0015e6f3ca",
+                    "created": "2017-02-14T09:48:58.813Z",
+                    "role": {
+                      "name": "client",
+                      "action": "sign",
+                      "label": "Kunde"
+                    },
+                    "familyName": "asdsa",
+                    "givenName": "sadsa",
+                    "language": "en",
+                    "email": "asd@sadasd",
+                    "signingMethod": "bankid-no",
+                    "order": 200,
+                    "id": "51a2d28a0ee10e0015e6f3d2",
+                    "modified": "2017-02-14T09:48:58.813Z"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/password": {
+      "post": {
+        "operationId": "POST_users-password",
+        "summary": "POST /users/password",
+        "tags": [
+          "Users",
+          "cleaned"
+        ],
+        "description": "Request a password reset based on an user's email. If the email is found the user will receive an email to reset their password.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "email": "kare.winther@rykogreis.no"
+              }
+            }
+          },
+          {
+            "name": "Connect-Time",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Dnt",
+            "in": "header",
+            "type": "integer"
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Via",
+            "in": "header",
+            "type": "string"
+          },
+          {
+            "name": "Total-Route-Time",
+            "in": "header",
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "",
+            "schema": {
+              "type": "object"
+            }
+          },
+          "404": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "err": {
+                  "type": "string"
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "err": "User not found"
+              }
+            }
+          }
+        },
+        "x-internal": false
+      }
+    },
+    "/providers/right-to-sign/company/{country}/{orgnr}": {
+      "parameters": [
+        {
+          "type": "string",
+          "name": "country",
+          "in": "path",
+          "required": true,
+          "description": "no/se/fi/dk"
+        },
+        {
+          "type": "string",
+          "name": "orgnr",
+          "in": "path",
+          "required": true
+        }
+      ],
+      "get": {
+        "summary": "GET /providers/right-to-sign/company/{country}/{orgnr}",
+        "tags": [
+          "Right To Sign"
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "required": [
+                "name",
+                "orgnr",
+                "country",
+                "remarks",
+                "sources"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Name of the company"
+                },
+                "orgnr": {
+                  "type": "string",
+                  "description": "Registration number for the company"
+                },
+                "country": {
+                  "type": "string",
+                  "description": "Primary country for the company"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Text description of signatory powers as stored in the official registries. Depending on company and country this text is not always available."
+                },
+                "coverage": {
+                  "enum": [
+                    "NONE",
+                    "PARTIAL",
+                    "CONCLUSIVE"
+                  ],
+                  "description": "NONE = No combinations found\r\nPARTIAL = Combinations found but we do not know if there could be more\r\nCONCLUSIVE = All possible combinations found"
+                },
+                "remarks": {
+                  "type": "array",
+                  "description": "List of remarks/comments about deviations or other information",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "combinations": {
+                  "type": "array",
+                  "description": "The different combinations of persons that can sign on behalf of the company",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "code",
+                      "text",
+                      "source"
+                    ],
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "description": "The signature code for this combination as stored in the respective country's official registers"
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "The signature text for this combination as stored in the respective country's official registers"
+                      },
+                      "persons": {
+                        "type": "array",
+                        "description": "Persons that must sign for this combination to be valid",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "name"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "Full name of the person"
+                            },
+                            "roles": {
+                              "type": "array",
+                              "description": "The roles of the person in the company as stored in the respective country's official registers",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "dateOfBirth": {
+                              "type": "string",
+                              "description": "Date of birth of the person stored as YYYY-MM-DD"
+                            },
+                            "nationalIdentificationNumber": {
+                              "type": "string",
+                              "description": "SSN of the person. This is not available for all countries."
+                            }
+                          }
+                        }
+                      },
+                      "source": {
+                        "type": "string",
+                        "description": "The data sources used to generate this combination"
+                      }
+                    }
+                  }
+                },
+                "persons": {
+                  "type": "array",
+                  "description": "All the persons with a role in the company",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Full name of the person"
+                      },
+                      "roles": {
+                        "type": "array",
+                        "description": "The roles of the person in the company as stored in the respective country's official registers",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "dateOfBirth": {
+                        "type": "string",
+                        "description": "Date of birth of the person stored as YYYY-MM-DD"
+                      },
+                      "nationalIdentificationNumber": {
+                        "type": "string",
+                        "description": "SSN of the person. This is not available for all countries."
+                      }
+                    }
+                  }
+                },
+                "sources": {
+                  "type": "array",
+                  "description": "List of sources used to generate all the combinations",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "examples": {
+              "application/json": {
+                "name": "Verified Global AB",
+                "orgnr": "5568831233",
+                "country": "se",
+                "description": "\\n       Firman tecknas av styrelsen \\n       Firman tecknas var för sig av \\n              \\tNordmann, Ola \\n              \\tTesterson, Test",
+                "coverage": "CONCLUSIVE",
+                "remarks": [
+                  "Additional relevant information or deviations would go here"
+                ],
+                "combinations": [
+                  {
+                    "code": "FAS",
+                    "text": "Firman tecknas av styrelsen",
+                    "persons": [
+                      {
+                        "name": "Test Testerson",
+                        "roles": [
+                          "Styrelseledamot",
+                          "Styrelseordförande"
+                        ],
+                        "dateOfBirth": "1980-05-10"
+                      },
+                      {
+                        "name": "John Doe",
+                        "roles": [
+                          "Styrelseledamot"
+                        ],
+                        "dateOfBirth": "1980-05-10"
+                      },
+                      {
+                        "name": "Ola Nordmann",
+                        "roles": [
+                          "Styrelseledamot"
+                        ],
+                        "nationalIdentificationNumber": "198005101234",
+                        "dateOfBirth": "1980-05-10"
+                      }
+                    ],
+                    "source": "BOLAGSVERKET"
+                  },
+                  {
+                    "code": "VFS",
+                    "text": "Firman tecknas var för sig av",
+                    "persons": [
+                      {
+                        "name": "Test Testerson",
+                        "roles": [
+                          "Styrelseledamot",
+                          "Styrelseordförande"
+                        ],
+                        "dateOfBirth": "1980-05-10"
+                      }
+                    ],
+                    "source": "BOLAGSVERKET"
+                  },
+                  {
+                    "code": "VFS",
+                    "text": "Firman tecknas var för sig av",
+                    "persons": [
+                      {
+                        "name": "Ola Nordmann",
+                        "roles": [
+                          "Styrelseledamot"
+                        ],
+                        "dateOfBirth": "1975-12-15"
+                      }
+                    ],
+                    "source": "BOLAGSVERKET"
+                  }
+                ],
+                "persons": [
+                  {
+                    "name": "Test Testerson",
+                    "roles": [
+                      "Styrelseledamot",
+                      "Styrelseordförande"
+                    ],
+                    "dateOfBirth": "1980-05-10"
+                  },
+                  {
+                    "name": "John Doe",
+                    "roles": [
+                      "Styrelseledamot"
+                    ],
+                    "dateOfBirth": "1980-05-10"
+                  },
+                  {
+                    "name": "Ola Nordmann",
+                    "roles": [
+                      "Styrelseledamot"
+                    ],
+                    "nationalIdentificationNumber": "198005101234",
+                    "dateOfBirth": "1980-05-10"
+                  },
+                  {
+                    "name": "Sven Svenskmann",
+                    "roles": [
+                      "Verkställande direktör"
+                    ],
+                    "nationalIdentificationNumber": "198005101234",
+                    "dateOfBirth": "1980-05-10"
+                  }
+                ],
+                "sources": [
+                  "BOLAGSVERKET"
+                ]
+              }
+            }
+          }
+        },
+        "operationId": "get-providers-right-to-sign-country-orgnr",
+        "description": "Look up combinations of people that can sign together on behalf of a company"
+      }
+    }
+  },
+  "definitions": {
+    "QueryEnvelopeDocument": {
+      "type": "object",
+      "description": "Document in an envelope returned by the /query-new envelope endpoints.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "uid": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "modified": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "descriptor": {
+          "type": "object",
+          "properties": {
+            "attachments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "numMax": {
+                    "type": "integer"
+                  },
+                  "numMin": {
+                    "type": "integer"
+                  },
+                  "hash": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "flow": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            },
+            "hash": {
+              "type": "integer"
+            },
+            "numMax": {
+              "type": "integer"
+            },
+            "numMin": {
+              "type": "integer"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {}
+              }
+            },
+            "template": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "html": {
+                  "type": "string"
+                },
+                "pdfHtml": {
+                  "type": "string"
+                }
+              }
+            },
+            "label": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "instances": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {}
+              }
+            },
+            "mandatory": {
+              "type": "boolean"
+            }
+          }
+        },
+        "file": {
+          "type": "object"
+        },
+        "signed": {
+          "type": "boolean"
+        },
+        "rejected": {
+          "type": "boolean"
+        },
+        "signatures": {
+          "type": "array",
+          "description": "Signatures collected on this document, one item per signatory who has signed.",
+          "items": {
+            "$ref": "#/definitions/QueryEnvelopeSignature"
+          }
+        }
+      }
+    },
+    "QueryEnvelopeSignature": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "signatory": {
+          "type": "object",
+          "properties": {
+            "uid": {
+              "type": "string",
+              "description": "UID of the recipient who signed."
+            }
+          }
+        },
+        "status": {
+          "type": "string",
+          "example": "signed"
+        },
+        "origin": {
+          "type": "string",
+          "description": "Signing method used for this signature.",
+          "example": "bankid-se"
+        },
+        "givenName": {
+          "type": "string"
+        },
+        "familyName": {
+          "type": "string"
+        },
+        "birthDate": {
+          "type": "string"
+        },
+        "ip": {
+          "type": "string"
+        },
+        "personalNumber": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date and time when the signature was completed (ISO 8601)."
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "cleaned"
+    },
+    {
+      "name": "Files"
+    },
+    {
+      "name": "Templates"
+    },
+    {
+      "name": "Documents"
+    },
+    {
+      "name": "Query"
+    },
+    {
+      "name": "Companies"
+    },
+    {
+      "name": "Envelope-descriptors"
+    },
+    {
+      "name": "Envelopes"
+    },
+    {
+      "name": "Id-rights"
+    },
+    {
+      "name": "Flows"
+    },
+    {
+      "name": "Users"
+    },
+    {
+      "name": "Right To Sign"
+    }
+  ]
+}
