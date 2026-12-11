@@ -164,7 +164,8 @@
               "enum": [
                 "asc",
                 "desc"
-              ]
+              ],
+              "description": "Sort direction, desc by default. When filtering on expires without sortBy, the projects expiring soonest come first"
             },
             "required": false,
             "name": "sort",
@@ -286,9 +287,10 @@
               "type": "string",
               "enum": [
                 "updatedAt",
+                "createdAt",
                 "expires"
               ],
-              "description": "The field to sort by. which could be updatedAt or expires"
+              "description": "The field to sort by: updatedAt (last edited, the default), createdAt (date created) or expires (assessment expiry, projects without one last). When set together with search, results are ordered by this field instead of by relevance"
             },
             "required": false,
             "name": "sortBy",
@@ -355,6 +357,21 @@
             },
             "required": false,
             "name": "department",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "public_onboarding",
+                "imported"
+              ],
+              "description": "Filter on how the projects were created",
+              "example": "public_onboarding"
+            },
+            "required": false,
+            "name": "source",
             "in": "query"
           }
         ],
@@ -818,6 +835,9 @@
                                         "isNational": {
                                           "type": "boolean"
                                         },
+                                        "isProtected": {
+                                          "type": "boolean"
+                                        },
                                         "source": {
                                           "type": "string"
                                         }
@@ -1187,6 +1207,9 @@
                                               "isNational": {
                                                 "type": "boolean"
                                               },
+                                              "isProtected": {
+                                                "type": "boolean"
+                                              },
                                               "source": {
                                                 "type": "string"
                                               }
@@ -1385,6 +1408,9 @@
                                                 "type": "string"
                                               },
                                               "isNational": {
+                                                "type": "boolean"
+                                              },
+                                              "isProtected": {
                                                 "type": "boolean"
                                               },
                                               "source": {
@@ -1850,6 +1876,9 @@
                                           "isNational": {
                                             "type": "boolean"
                                           },
+                                          "isProtected": {
+                                            "type": "boolean"
+                                          },
                                           "source": {
                                             "type": "string"
                                           }
@@ -2233,6 +2262,9 @@
                                                 "isNational": {
                                                   "type": "boolean"
                                                 },
+                                                "isProtected": {
+                                                  "type": "boolean"
+                                                },
                                                 "source": {
                                                   "type": "string"
                                                 }
@@ -2438,6 +2470,9 @@
                                                   "type": "string"
                                                 },
                                                 "isNational": {
+                                                  "type": "boolean"
+                                                },
+                                                "isProtected": {
                                                   "type": "boolean"
                                                 },
                                                 "source": {
@@ -2667,6 +2702,9 @@
                                                   "type": "string"
                                                 },
                                                 "isNational": {
+                                                  "type": "boolean"
+                                                },
+                                                "isProtected": {
                                                   "type": "boolean"
                                                 },
                                                 "source": {
@@ -3040,8 +3078,21 @@
                           "updatedAt": {
                             "type": "number"
                           },
+                          "createdBy": {
+                            "type": "string",
+                            "description": "The user id that created the project. Missing on projects created before this field was introduced."
+                          },
                           "department": {
                             "type": "string"
+                          },
+                          "source": {
+                            "type": "string",
+                            "enum": [
+                              "manual",
+                              "public_onboarding",
+                              "imported"
+                            ],
+                            "description": "How the project was created"
                           },
                           "importDetails": {
                             "type": "object",
@@ -3084,7 +3135,8 @@
                           "acl",
                           "confidential",
                           "createdAt",
-                          "updatedAt"
+                          "updatedAt",
+                          "source"
                         ],
                         "additionalProperties": false
                       }
@@ -3626,6 +3678,9 @@
                                   "isNational": {
                                     "type": "boolean"
                                   },
+                                  "isProtected": {
+                                    "type": "boolean"
+                                  },
                                   "source": {
                                     "type": "string"
                                   }
@@ -3995,6 +4050,9 @@
                                         "isNational": {
                                           "type": "boolean"
                                         },
+                                        "isProtected": {
+                                          "type": "boolean"
+                                        },
                                         "source": {
                                           "type": "string"
                                         }
@@ -4193,6 +4251,9 @@
                                           "type": "string"
                                         },
                                         "isNational": {
+                                          "type": "boolean"
+                                        },
+                                        "isProtected": {
                                           "type": "boolean"
                                         },
                                         "source": {
@@ -4658,6 +4719,9 @@
                                     "isNational": {
                                       "type": "boolean"
                                     },
+                                    "isProtected": {
+                                      "type": "boolean"
+                                    },
                                     "source": {
                                       "type": "string"
                                     }
@@ -5041,6 +5105,9 @@
                                           "isNational": {
                                             "type": "boolean"
                                           },
+                                          "isProtected": {
+                                            "type": "boolean"
+                                          },
                                           "source": {
                                             "type": "string"
                                           }
@@ -5246,6 +5313,9 @@
                                             "type": "string"
                                           },
                                           "isNational": {
+                                            "type": "boolean"
+                                          },
+                                          "isProtected": {
                                             "type": "boolean"
                                           },
                                           "source": {
@@ -5475,6 +5545,9 @@
                                             "type": "string"
                                           },
                                           "isNational": {
+                                            "type": "boolean"
+                                          },
+                                          "isProtected": {
                                             "type": "boolean"
                                           },
                                           "source": {
@@ -5848,8 +5921,21 @@
                     "updatedAt": {
                       "type": "number"
                     },
+                    "createdBy": {
+                      "type": "string",
+                      "description": "The user id that created the project. Missing on projects created before this field was introduced."
+                    },
                     "department": {
                       "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "public_onboarding",
+                        "imported"
+                      ],
+                      "description": "How the project was created"
                     },
                     "importDetails": {
                       "type": "object",
@@ -5892,7 +5978,8 @@
                     "acl",
                     "confidential",
                     "createdAt",
-                    "updatedAt"
+                    "updatedAt",
+                    "source"
                   ],
                   "additionalProperties": false
                 }
@@ -6428,6 +6515,9 @@
                                   "isNational": {
                                     "type": "boolean"
                                   },
+                                  "isProtected": {
+                                    "type": "boolean"
+                                  },
                                   "source": {
                                     "type": "string"
                                   }
@@ -6797,6 +6887,9 @@
                                         "isNational": {
                                           "type": "boolean"
                                         },
+                                        "isProtected": {
+                                          "type": "boolean"
+                                        },
                                         "source": {
                                           "type": "string"
                                         }
@@ -6995,6 +7088,9 @@
                                           "type": "string"
                                         },
                                         "isNational": {
+                                          "type": "boolean"
+                                        },
+                                        "isProtected": {
                                           "type": "boolean"
                                         },
                                         "source": {
@@ -7460,6 +7556,9 @@
                                     "isNational": {
                                       "type": "boolean"
                                     },
+                                    "isProtected": {
+                                      "type": "boolean"
+                                    },
                                     "source": {
                                       "type": "string"
                                     }
@@ -7843,6 +7942,9 @@
                                           "isNational": {
                                             "type": "boolean"
                                           },
+                                          "isProtected": {
+                                            "type": "boolean"
+                                          },
                                           "source": {
                                             "type": "string"
                                           }
@@ -8048,6 +8150,9 @@
                                             "type": "string"
                                           },
                                           "isNational": {
+                                            "type": "boolean"
+                                          },
+                                          "isProtected": {
                                             "type": "boolean"
                                           },
                                           "source": {
@@ -8277,6 +8382,9 @@
                                             "type": "string"
                                           },
                                           "isNational": {
+                                            "type": "boolean"
+                                          },
+                                          "isProtected": {
                                             "type": "boolean"
                                           },
                                           "source": {
@@ -8650,8 +8758,21 @@
                     "updatedAt": {
                       "type": "number"
                     },
+                    "createdBy": {
+                      "type": "string",
+                      "description": "The user id that created the project. Missing on projects created before this field was introduced."
+                    },
                     "department": {
                       "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "public_onboarding",
+                        "imported"
+                      ],
+                      "description": "How the project was created"
                     },
                     "importDetails": {
                       "type": "object",
@@ -8694,7 +8815,8 @@
                     "acl",
                     "confidential",
                     "createdAt",
-                    "updatedAt"
+                    "updatedAt",
+                    "source"
                   ],
                   "additionalProperties": false
                 }
@@ -8761,7 +8883,9 @@
                     "type": "string"
                   },
                   "manager": {
-                    "type": "string"
+                    "type": "string",
+                    "nullable": true,
+                    "description": "The user responsible for the project. Pass null to remove the current manager."
                   },
                   "workflow": {
                     "type": "string"
@@ -9450,6 +9574,9 @@
                                       "isNational": {
                                         "type": "boolean"
                                       },
+                                      "isProtected": {
+                                        "type": "boolean"
+                                      },
                                       "source": {
                                         "type": "string"
                                       }
@@ -9819,6 +9946,9 @@
                                             "isNational": {
                                               "type": "boolean"
                                             },
+                                            "isProtected": {
+                                              "type": "boolean"
+                                            },
                                             "source": {
                                               "type": "string"
                                             }
@@ -10017,6 +10147,9 @@
                                               "type": "string"
                                             },
                                             "isNational": {
+                                              "type": "boolean"
+                                            },
+                                            "isProtected": {
                                               "type": "boolean"
                                             },
                                             "source": {
@@ -10482,6 +10615,9 @@
                                         "isNational": {
                                           "type": "boolean"
                                         },
+                                        "isProtected": {
+                                          "type": "boolean"
+                                        },
                                         "source": {
                                           "type": "string"
                                         }
@@ -10865,6 +11001,9 @@
                                               "isNational": {
                                                 "type": "boolean"
                                               },
+                                              "isProtected": {
+                                                "type": "boolean"
+                                              },
                                               "source": {
                                                 "type": "string"
                                               }
@@ -11070,6 +11209,9 @@
                                                 "type": "string"
                                               },
                                               "isNational": {
+                                                "type": "boolean"
+                                              },
+                                              "isProtected": {
                                                 "type": "boolean"
                                               },
                                               "source": {
@@ -11299,6 +11441,9 @@
                                                 "type": "string"
                                               },
                                               "isNational": {
+                                                "type": "boolean"
+                                              },
+                                              "isProtected": {
                                                 "type": "boolean"
                                               },
                                               "source": {
@@ -11672,8 +11817,21 @@
                         "updatedAt": {
                           "type": "number"
                         },
+                        "createdBy": {
+                          "type": "string",
+                          "description": "The user id that created the project. Missing on projects created before this field was introduced."
+                        },
                         "department": {
                           "type": "string"
+                        },
+                        "source": {
+                          "type": "string",
+                          "enum": [
+                            "manual",
+                            "public_onboarding",
+                            "imported"
+                          ],
+                          "description": "How the project was created"
                         },
                         "importDetails": {
                           "type": "object",
@@ -11716,7 +11874,8 @@
                         "acl",
                         "confidential",
                         "createdAt",
-                        "updatedAt"
+                        "updatedAt",
+                        "source"
                       ],
                       "additionalProperties": false
                     },
@@ -11839,6 +11998,9 @@
                                           "type": "string"
                                         },
                                         "isNational": {
+                                          "type": "boolean"
+                                        },
+                                        "isProtected": {
                                           "type": "boolean"
                                         },
                                         "source": {
@@ -13526,6 +13688,9 @@
                             "isNational": {
                               "type": "boolean"
                             },
+                            "isProtected": {
+                              "type": "boolean"
+                            },
                             "source": {
                               "type": "string"
                             }
@@ -13853,6 +14018,9 @@
                                   "isNational": {
                                     "type": "boolean"
                                   },
+                                  "isProtected": {
+                                    "type": "boolean"
+                                  },
                                   "source": {
                                     "type": "string"
                                   }
@@ -14030,6 +14198,9 @@
                                     "type": "string"
                                   },
                                   "isNational": {
+                                    "type": "boolean"
+                                  },
+                                  "isProtected": {
                                     "type": "boolean"
                                   },
                                   "source": {
@@ -14231,6 +14402,9 @@
                                     "type": "string"
                                   },
                                   "isNational": {
+                                    "type": "boolean"
+                                  },
+                                  "isProtected": {
                                     "type": "boolean"
                                   },
                                   "source": {
@@ -14929,6 +15103,9 @@
                                   "isNational": {
                                     "type": "boolean"
                                   },
+                                  "isProtected": {
+                                    "type": "boolean"
+                                  },
                                   "source": {
                                     "type": "string"
                                   }
@@ -15298,6 +15475,9 @@
                                         "isNational": {
                                           "type": "boolean"
                                         },
+                                        "isProtected": {
+                                          "type": "boolean"
+                                        },
                                         "source": {
                                           "type": "string"
                                         }
@@ -15496,6 +15676,9 @@
                                           "type": "string"
                                         },
                                         "isNational": {
+                                          "type": "boolean"
+                                        },
+                                        "isProtected": {
                                           "type": "boolean"
                                         },
                                         "source": {
@@ -15961,6 +16144,9 @@
                                     "isNational": {
                                       "type": "boolean"
                                     },
+                                    "isProtected": {
+                                      "type": "boolean"
+                                    },
                                     "source": {
                                       "type": "string"
                                     }
@@ -16344,6 +16530,9 @@
                                           "isNational": {
                                             "type": "boolean"
                                           },
+                                          "isProtected": {
+                                            "type": "boolean"
+                                          },
                                           "source": {
                                             "type": "string"
                                           }
@@ -16549,6 +16738,9 @@
                                             "type": "string"
                                           },
                                           "isNational": {
+                                            "type": "boolean"
+                                          },
+                                          "isProtected": {
                                             "type": "boolean"
                                           },
                                           "source": {
@@ -16778,6 +16970,9 @@
                                             "type": "string"
                                           },
                                           "isNational": {
+                                            "type": "boolean"
+                                          },
+                                          "isProtected": {
                                             "type": "boolean"
                                           },
                                           "source": {
@@ -17151,8 +17346,21 @@
                     "updatedAt": {
                       "type": "number"
                     },
+                    "createdBy": {
+                      "type": "string",
+                      "description": "The user id that created the project. Missing on projects created before this field was introduced."
+                    },
                     "department": {
                       "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "public_onboarding",
+                        "imported"
+                      ],
+                      "description": "How the project was created"
                     },
                     "importDetails": {
                       "type": "object",
@@ -17195,7 +17403,8 @@
                     "acl",
                     "confidential",
                     "createdAt",
-                    "updatedAt"
+                    "updatedAt",
+                    "source"
                   ],
                   "additionalProperties": false
                 }
@@ -17426,6 +17635,9 @@
                             "isNational": {
                               "type": "boolean"
                             },
+                            "isProtected": {
+                              "type": "boolean"
+                            },
                             "source": {
                               "type": "string"
                             }
@@ -17753,6 +17965,9 @@
                                   "isNational": {
                                     "type": "boolean"
                                   },
+                                  "isProtected": {
+                                    "type": "boolean"
+                                  },
                                   "source": {
                                     "type": "string"
                                   }
@@ -17930,6 +18145,9 @@
                                     "type": "string"
                                   },
                                   "isNational": {
+                                    "type": "boolean"
+                                  },
+                                  "isProtected": {
                                     "type": "boolean"
                                   },
                                   "source": {
@@ -18131,6 +18349,9 @@
                                     "type": "string"
                                   },
                                   "isNational": {
+                                    "type": "boolean"
+                                  },
+                                  "isProtected": {
                                     "type": "boolean"
                                   },
                                   "source": {
@@ -18829,6 +19050,9 @@
                                   "isNational": {
                                     "type": "boolean"
                                   },
+                                  "isProtected": {
+                                    "type": "boolean"
+                                  },
                                   "source": {
                                     "type": "string"
                                   }
@@ -19198,6 +19422,9 @@
                                         "isNational": {
                                           "type": "boolean"
                                         },
+                                        "isProtected": {
+                                          "type": "boolean"
+                                        },
                                         "source": {
                                           "type": "string"
                                         }
@@ -19396,6 +19623,9 @@
                                           "type": "string"
                                         },
                                         "isNational": {
+                                          "type": "boolean"
+                                        },
+                                        "isProtected": {
                                           "type": "boolean"
                                         },
                                         "source": {
@@ -19861,6 +20091,9 @@
                                     "isNational": {
                                       "type": "boolean"
                                     },
+                                    "isProtected": {
+                                      "type": "boolean"
+                                    },
                                     "source": {
                                       "type": "string"
                                     }
@@ -20244,6 +20477,9 @@
                                           "isNational": {
                                             "type": "boolean"
                                           },
+                                          "isProtected": {
+                                            "type": "boolean"
+                                          },
                                           "source": {
                                             "type": "string"
                                           }
@@ -20449,6 +20685,9 @@
                                             "type": "string"
                                           },
                                           "isNational": {
+                                            "type": "boolean"
+                                          },
+                                          "isProtected": {
                                             "type": "boolean"
                                           },
                                           "source": {
@@ -20678,6 +20917,9 @@
                                             "type": "string"
                                           },
                                           "isNational": {
+                                            "type": "boolean"
+                                          },
+                                          "isProtected": {
                                             "type": "boolean"
                                           },
                                           "source": {
@@ -21051,8 +21293,21 @@
                     "updatedAt": {
                       "type": "number"
                     },
+                    "createdBy": {
+                      "type": "string",
+                      "description": "The user id that created the project. Missing on projects created before this field was introduced."
+                    },
                     "department": {
                       "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "public_onboarding",
+                        "imported"
+                      ],
+                      "description": "How the project was created"
                     },
                     "importDetails": {
                       "type": "object",
@@ -21095,7 +21350,8 @@
                     "acl",
                     "confidential",
                     "createdAt",
-                    "updatedAt"
+                    "updatedAt",
+                    "source"
                   ],
                   "additionalProperties": false
                 }
@@ -21328,6 +21584,9 @@
                             "isNational": {
                               "type": "boolean"
                             },
+                            "isProtected": {
+                              "type": "boolean"
+                            },
                             "source": {
                               "type": "string"
                             }
@@ -21655,6 +21914,9 @@
                                   "isNational": {
                                     "type": "boolean"
                                   },
+                                  "isProtected": {
+                                    "type": "boolean"
+                                  },
                                   "source": {
                                     "type": "string"
                                   }
@@ -21832,6 +22094,9 @@
                                     "type": "string"
                                   },
                                   "isNational": {
+                                    "type": "boolean"
+                                  },
+                                  "isProtected": {
                                     "type": "boolean"
                                   },
                                   "source": {
@@ -22033,6 +22298,9 @@
                                     "type": "string"
                                   },
                                   "isNational": {
+                                    "type": "boolean"
+                                  },
+                                  "isProtected": {
                                     "type": "boolean"
                                   },
                                   "source": {
@@ -22731,6 +22999,9 @@
                                   "isNational": {
                                     "type": "boolean"
                                   },
+                                  "isProtected": {
+                                    "type": "boolean"
+                                  },
                                   "source": {
                                     "type": "string"
                                   }
@@ -23100,6 +23371,9 @@
                                         "isNational": {
                                           "type": "boolean"
                                         },
+                                        "isProtected": {
+                                          "type": "boolean"
+                                        },
                                         "source": {
                                           "type": "string"
                                         }
@@ -23298,6 +23572,9 @@
                                           "type": "string"
                                         },
                                         "isNational": {
+                                          "type": "boolean"
+                                        },
+                                        "isProtected": {
                                           "type": "boolean"
                                         },
                                         "source": {
@@ -23763,6 +24040,9 @@
                                     "isNational": {
                                       "type": "boolean"
                                     },
+                                    "isProtected": {
+                                      "type": "boolean"
+                                    },
                                     "source": {
                                       "type": "string"
                                     }
@@ -24146,6 +24426,9 @@
                                           "isNational": {
                                             "type": "boolean"
                                           },
+                                          "isProtected": {
+                                            "type": "boolean"
+                                          },
                                           "source": {
                                             "type": "string"
                                           }
@@ -24351,6 +24634,9 @@
                                             "type": "string"
                                           },
                                           "isNational": {
+                                            "type": "boolean"
+                                          },
+                                          "isProtected": {
                                             "type": "boolean"
                                           },
                                           "source": {
@@ -24580,6 +24866,9 @@
                                             "type": "string"
                                           },
                                           "isNational": {
+                                            "type": "boolean"
+                                          },
+                                          "isProtected": {
                                             "type": "boolean"
                                           },
                                           "source": {
@@ -24953,8 +25242,21 @@
                     "updatedAt": {
                       "type": "number"
                     },
+                    "createdBy": {
+                      "type": "string",
+                      "description": "The user id that created the project. Missing on projects created before this field was introduced."
+                    },
                     "department": {
                       "type": "string"
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "public_onboarding",
+                        "imported"
+                      ],
+                      "description": "How the project was created"
                     },
                     "importDetails": {
                       "type": "object",
@@ -24997,7 +25299,8 @@
                     "acl",
                     "confidential",
                     "createdAt",
-                    "updatedAt"
+                    "updatedAt",
+                    "source"
                   ],
                   "additionalProperties": false
                 }
@@ -25365,6 +25668,9 @@
                                       "type": "string"
                                     },
                                     "isNational": {
+                                      "type": "boolean"
+                                    },
+                                    "isProtected": {
                                       "type": "boolean"
                                     },
                                     "source": {
@@ -36915,6 +37221,9 @@
                                         "isNational": {
                                           "type": "boolean"
                                         },
+                                        "isProtected": {
+                                          "type": "boolean"
+                                        },
                                         "source": {
                                           "type": "string"
                                         }
@@ -37297,6 +37606,9 @@
                                 "isNational": {
                                   "type": "boolean"
                                 },
+                                "isProtected": {
+                                  "type": "boolean"
+                                },
                                 "source": {
                                   "type": "string"
                                 }
@@ -37442,6 +37754,9 @@
                                     "type": "string"
                                   },
                                   "isNational": {
+                                    "type": "boolean"
+                                  },
+                                  "isProtected": {
                                     "type": "boolean"
                                   },
                                   "source": {
@@ -37892,6 +38207,9 @@
                                     "type": "string"
                                   },
                                   "isNational": {
+                                    "type": "boolean"
+                                  },
+                                  "isProtected": {
                                     "type": "boolean"
                                   },
                                   "source": {
@@ -38376,6 +38694,9 @@
                             "isNational": {
                               "type": "boolean"
                             },
+                            "isProtected": {
+                              "type": "boolean"
+                            },
                             "source": {
                               "type": "string"
                             }
@@ -38634,6 +38955,9 @@
                               "type": "string"
                             },
                             "isNational": {
+                              "type": "boolean"
+                            },
+                            "isProtected": {
                               "type": "boolean"
                             },
                             "source": {
@@ -38896,6 +39220,9 @@
                               "type": "string"
                             },
                             "isNational": {
+                              "type": "boolean"
+                            },
+                            "isProtected": {
                               "type": "boolean"
                             },
                             "source": {
@@ -41793,6 +42120,9 @@
                                           "type": "string"
                                         },
                                         "isNational": {
+                                          "type": "boolean"
+                                        },
+                                        "isProtected": {
                                           "type": "boolean"
                                         },
                                         "source": {
@@ -48380,6 +48710,38 @@
                             },
                             "mock": {
                               "type": "boolean"
+                            },
+                            "scope": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "folkeregister:deling/finans",
+                                    "folkeregister:deling/privat",
+                                    "folkeregister:deling/privatutenfolkeregisteridentifikator"
+                                  ]
+                                },
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    ""
+                                  ]
+                                }
+                              ]
+                            },
+                            "consumerOrg": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^\\d{9}$"
+                                },
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    ""
+                                  ]
+                                }
+                              ]
                             }
                           },
                           "required": [
@@ -67160,6 +67522,9 @@
                                             "isNational": {
                                               "type": "boolean"
                                             },
+                                            "isProtected": {
+                                              "type": "boolean"
+                                            },
                                             "source": {
                                               "type": "string"
                                             }
@@ -67529,6 +67894,9 @@
                                                   "isNational": {
                                                     "type": "boolean"
                                                   },
+                                                  "isProtected": {
+                                                    "type": "boolean"
+                                                  },
                                                   "source": {
                                                     "type": "string"
                                                   }
@@ -67727,6 +68095,9 @@
                                                     "type": "string"
                                                   },
                                                   "isNational": {
+                                                    "type": "boolean"
+                                                  },
+                                                  "isProtected": {
                                                     "type": "boolean"
                                                   },
                                                   "source": {
@@ -68192,6 +68563,9 @@
                                               "isNational": {
                                                 "type": "boolean"
                                               },
+                                              "isProtected": {
+                                                "type": "boolean"
+                                              },
                                               "source": {
                                                 "type": "string"
                                               }
@@ -68575,6 +68949,9 @@
                                                     "isNational": {
                                                       "type": "boolean"
                                                     },
+                                                    "isProtected": {
+                                                      "type": "boolean"
+                                                    },
                                                     "source": {
                                                       "type": "string"
                                                     }
@@ -68780,6 +69157,9 @@
                                                       "type": "string"
                                                     },
                                                     "isNational": {
+                                                      "type": "boolean"
+                                                    },
+                                                    "isProtected": {
                                                       "type": "boolean"
                                                     },
                                                     "source": {
@@ -69009,6 +69389,9 @@
                                                       "type": "string"
                                                     },
                                                     "isNational": {
+                                                      "type": "boolean"
+                                                    },
+                                                    "isProtected": {
                                                       "type": "boolean"
                                                     },
                                                     "source": {
@@ -69382,8 +69765,21 @@
                               "updatedAt": {
                                 "type": "number"
                               },
+                              "createdBy": {
+                                "type": "string",
+                                "description": "The user id that created the project. Missing on projects created before this field was introduced."
+                              },
                               "department": {
                                 "type": "string"
+                              },
+                              "source": {
+                                "type": "string",
+                                "enum": [
+                                  "manual",
+                                  "public_onboarding",
+                                  "imported"
+                                ],
+                                "description": "How the project was created"
                               },
                               "importDetails": {
                                 "type": "object",
@@ -69426,7 +69822,8 @@
                               "acl",
                               "confidential",
                               "createdAt",
-                              "updatedAt"
+                              "updatedAt",
+                              "source"
                             ],
                             "additionalProperties": false
                           },
@@ -69723,7 +70120,8 @@
               "enum": [
                 "asc",
                 "desc"
-              ]
+              ],
+              "description": "Sort direction, desc by default. When filtering on expires without sortBy, the projects expiring soonest come first"
             },
             "required": false,
             "name": "sort",
@@ -69845,9 +70243,10 @@
               "type": "string",
               "enum": [
                 "updatedAt",
+                "createdAt",
                 "expires"
               ],
-              "description": "The field to sort by. which could be updatedAt or expires"
+              "description": "The field to sort by: updatedAt (last edited, the default), createdAt (date created) or expires (assessment expiry, projects without one last). When set together with search, results are ordered by this field instead of by relevance"
             },
             "required": false,
             "name": "sortBy",
@@ -69914,6 +70313,21 @@
             },
             "required": false,
             "name": "department",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "public_onboarding",
+                "imported"
+              ],
+              "description": "Filter on how the projects were created",
+              "example": "public_onboarding"
+            },
+            "required": false,
+            "name": "source",
             "in": "query"
           }
         ],
@@ -70074,6 +70488,29 @@
                           "count"
                         ]
                       }
+                    },
+                    "source": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "enum": [
+                              "manual",
+                              "public_onboarding",
+                              "imported"
+                            ]
+                          },
+                          "count": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "count"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -70084,7 +70521,8 @@
                     "flowStatus",
                     "assignee",
                     "confidential",
-                    "department"
+                    "department",
+                    "source"
                   ],
                   "additionalProperties": false
                 }
@@ -70281,7 +70719,8 @@
                         "enum": [
                           "asc",
                           "desc"
-                        ]
+                        ],
+                        "description": "Sort direction, desc by default. When filtering on expires without sortBy, the projects expiring soonest come first"
                       },
                       "assignee": {
                         "type": "string",
@@ -70343,9 +70782,10 @@
                         "type": "string",
                         "enum": [
                           "updatedAt",
+                          "createdAt",
                           "expires"
                         ],
-                        "description": "The field to sort by. which could be updatedAt or expires"
+                        "description": "The field to sort by: updatedAt (last edited, the default), createdAt (date created) or expires (assessment expiry, projects without one last). When set together with search, results are ordered by this field instead of by relevance"
                       },
                       "approver": {
                         "type": "string",
@@ -70389,6 +70829,16 @@
                           }
                         ],
                         "description": "Filter on projects assigned to one or more departments"
+                      },
+                      "source": {
+                        "type": "string",
+                        "enum": [
+                          "manual",
+                          "public_onboarding",
+                          "imported"
+                        ],
+                        "description": "Filter on how the projects were created",
+                        "example": "public_onboarding"
                       }
                     }
                   },
