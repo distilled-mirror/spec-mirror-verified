@@ -37083,7 +37083,8 @@
                   "new_hits",
                   "no_hits",
                   "sip",
-                  "rca"
+                  "rca",
+                  "adverseMedia"
                 ]
               }
             },
@@ -47729,7 +47730,21 @@
                               "thresholds": {
                                 "type": "array",
                                 "items": {
-                                  "nullable": true
+                                  "allOf": [
+                                    {
+                                      "nullable": true
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "assessmentExpiresAfterMs": {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "exclusiveMinimum": true
+                                        }
+                                      }
+                                    }
+                                  ]
                                 }
                               }
                             },
@@ -48977,7 +48992,21 @@
                         "thresholds": {
                           "type": "array",
                           "items": {
-                            "nullable": true
+                            "allOf": [
+                              {
+                                "nullable": true
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "assessmentExpiresAfterMs": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true
+                                  }
+                                }
+                              }
+                            ]
                           }
                         }
                       }
@@ -49274,7 +49303,21 @@
                           "thresholds": {
                             "type": "array",
                             "items": {
-                              "nullable": true
+                              "allOf": [
+                                {
+                                  "nullable": true
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "assessmentExpiresAfterMs": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": true
+                                    }
+                                  }
+                                }
+                              ]
                             }
                           }
                         },
